@@ -1,10 +1,7 @@
 import SwiftUI
 
 
-extension Color {
-    /// Azul noche del fondo de Rotu (#072758)
-    static let rotuNight = Color(red: 7 / 255, green: 39 / 255, blue: 88 / 255)
-}
+
 
 enum RotuBackgroundUseCases {
     case appBackground, cardBackground, defaultUseCase
@@ -12,7 +9,7 @@ enum RotuBackgroundUseCases {
 
 struct RotuBackground: View {
     var useCase: RotuBackgroundUseCases = .defaultUseCase
-    var color: Color = .rotuNight
+    var color: Color = AppColors.nightNavy
     var textureScale: CGFloat = 1.0
 
     private var intensity: CGFloat {
@@ -41,7 +38,7 @@ struct RotuBackground: View {
 // MARK: - Hint to use it as a background
 
 extension View {
-    func rotuBackground(_ useCase: RotuBackgroundUseCases = .defaultUseCase,color: Color = .rotuNight,) -> some View {
+    func rotuBackground(_ useCase: RotuBackgroundUseCases = .defaultUseCase,color: Color = AppColors.nightNavy,) -> some View {
         background {
             RotuBackground(useCase :useCase, color: color)
                 .ignoresSafeArea()
@@ -56,7 +53,7 @@ extension View {
         .font(.title.bold())
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .rotuBackground(.appBackground, color: .rotuNight)
+        .rotuBackground(.appBackground, color: AppColors.nightNavy)
 }
 
 #Preview("Color personalizado") {
@@ -69,11 +66,10 @@ extension View {
 
 #Preview("Como tarjeta") {
     VStack{
-        RotuBackground(useCase: .cardBackground,color: .orange)
+        RotuBackground(useCase: .cardBackground,color: AppColors.rotuPeach)
             .frame(width: 200, height: 120)
             .clipShape(RoundedRectangle(cornerRadius: 20))
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .rotuBackground(.appBackground, color: .rotuNight)
-
+    .rotuBackground(.appBackground, color: AppColors.nightNavy)
 }
