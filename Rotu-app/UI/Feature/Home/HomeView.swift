@@ -10,6 +10,9 @@ import SwiftUI
 struct HomeView: View {
     var body: some View {
         Text("Home")
+        Button("Dibujar") {
+            CrayonHaptics.shared.drawStar()
+        }
     }
 }
 
